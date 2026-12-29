@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veli Paneli – Aile Kalkanı · Zugzwang Yayınevi</title>
+<link rel="icon" href="icon.svg">
+<script src="qrcode.js"></script>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
+<style>
+  :root{--bg:#f6f8fd;--card:#fff;--ink:#18213a;--muted:#5d6782;--line:#e3e8f2;--pri:#3b5bdb;--pri2:#e8edff;--navy:#0f1b3d;--red:#e03131;--red2:#ffe9e9;--green:#0c8f69;--green2:#e3fbf2;--amber:#c47f00;--amber2:#fff3d9;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit}
+  header{background:var(--navy);color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px rgba(15,27,61,.18)}
+  header .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer;letter-spacing:-.2px}
+  header .logo small{display:block;font-size:11px;font-weight:500;color:#9aa6c8;margin-top:-2px}
+  header .sp{flex:1}
+  header .who{color:#b8c2e0;font-size:13px}
+  header .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff} header .btn:hover{background:rgba(255,255,255,.16)}
+  header a.home{color:#b8c2e0;font-size:13.5px;text-decoration:none} header a.home:hover{color:#fff}
+  @media(max-width:640px){header .who,header a.home{display:none}}
+  main{max-width:1080px;margin:0 auto;padding:26px 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,30,70,.03),0 8px 24px rgba(20,30,70,.04)}
+  h1{font-size:24px;margin:0 0 4px;letter-spacing:-.4px;font-weight:800} h2{font-size:17px;margin:0 0 12px;letter-spacing:-.2px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:600;transition:background .15s,box-shadow .15s}
+  .btn:hover{background:#f7f8fc}
+  .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(59,91,219,.28)} .btn.pri:hover{background:#2f49b8}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent}
+  .btn:disabled{opacity:.5;cursor:default}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=time],input[type=search]{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+  .authwrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .authside{background:radial-gradient(500px 300px at 100% 0,rgba(112,72,232,.45),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(59,91,219,.5),transparent 70%),var(--navy);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+  .authside h2{font-size:34px;line-height:1.15;letter-spacing:-.8px;margin:0 0 14px}
+  .authside p{color:#b8c2e0;font-size:16px;margin:0 0 22px}
+  .authside ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:#dfe5ff}
+  .authside li:before{content:"✓";color:#38d9a9;font-weight:800;margin-right:10px}
+  .authside a{color:#b8c2e0;text-decoration:none;font-size:14px}
+  .authmain{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .auth{width:100%;max-width:400px}
+  .auth input{width:100%;margin-bottom:12px;padding:12px 14px;font-size:15.5px}
+  .auth .btn{width:100%;padding:12px;font-size:15.5px}
+  @media(max-width:860px){.authwrap{grid-template-columns:1fr}.authside{display:none}}
+  .auth a,main a{color:var(--pri);font-weight:600;text-decoration:none} .auth a:hover,main a:hover{text-decoration:underline}
+  .err{color:var(--red);font-size:14px;min-height:20px;margin:4px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .dev{cursor:pointer;transition:box-shadow .15s} .dev:hover{box-shadow:0 4px 18px rgba(30,40,80,.08)}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+  .on{background:var(--green2);color:var(--green)} .off{background:#eef0f4;color:var(--muted)} .warn{background:var(--amber2);color:var(--amber)} .bad{background:var(--red2);color:var(--red)} .lk{background:var(--red2);color:var(--red)}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .big{font-size:28px;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+  .stat{background:var(--bg);border-radius:10px;padding:10px 12px} .stat b{display:block;font-size:18px;margin-top:2px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .switch{position:relative;display:inline-block;width:46px;height:26px;flex:none;vertical-align:middle} .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;background:#cfd5e1;border-radius:99px;cursor:pointer;transition:.2s}
+  .switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked+span{background:var(--red)} .switch input:checked+span:before{transform:translateX(20px)}
+  .switch.g input:checked+span{background:var(--pri)}
+  .lockbox{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;background:var(--bg);margin-bottom:12px}
+  .lockbox.active{background:var(--red2)}
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .setting:first-of-type{border-top:0}
+  .apps{width:100%;border-collapse:collapse}
+  .apps td,.apps th{padding:9px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+  .apps th{font-size:12.5px;color:var(--muted);font-weight:600;border-top:0}
+  .apps tr.blocked td{background:#fff7f7}
+  .av{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;flex:none}
+  .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px;width:120px} .bar i{display:block;height:100%;background:var(--pri)} .bar i.over{background:var(--red)}
+  .lim{width:74px}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+  .chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
+  .chart .c i{display:block;width:100%;max-width:42px;background:var(--pri);border-radius:6px 6px 0 0;min-height:2px}
+  .chart .c.today i{background:var(--amber)}
+  .chart .c b{color:var(--ink);font-weight:600;font-size:11.5px;margin-bottom:4px}
+  .modal{position:fixed;inset:0;background:rgba(20,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .modal .card{max-width:440px;width:100%;margin:0}
+  .qr{display:flex;justify-content:center;margin:8px 0}.qr img,.qr svg{width:220px;height:220px;image-rendering:pixelated}
+  .pin{font-family:ui-monospace,monospace;font-size:20px;font-weight:800;letter-spacing:4px;background:var(--pri2);color:var(--pri);padding:4px 12px;border-radius:8px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
+  .code{font-size:40px;letter-spacing:8px;font-weight:800;text-align:center;padding:14px;background:var(--pri2);color:var(--pri);border-radius:12px;margin:12px 0;font-family:ui-monospace,monospace}
+  .alert{padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
+  .alert.bad{background:var(--red2);color:#a61e1e} .alert.warn{background:var(--amber2);color:#8a5100}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:10px;z-index:30;font-size:14px}
+  .back{cursor:pointer;color:var(--pri);margin-bottom:10px;display:inline-block}
+  .hide{display:none!important}
+  @media(max-width:600px){ .apps .hm{display:none} main{padding:12px} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token = localStorage.getItem('ak_token') || '';
+let email = localStorage.getItem('ak_email') || '';
+let view = { name: 'list' }, timer = null, appFilter = '';
+
+async function call(method, url, body) {
+  let r;
+  try { r = await fetch('api.php?r=' + encodeURIComponent(url), { method, headers: { 'Content-Type': 'application/json', 'X-Token': token }, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw new Error('Sunucuya ulaşılamadı'); }
+  const j = await r.json().catch(() => null);
+  if (j === null) throw new Error('Sunucu hatalı cevap verdi (' + r.status + '). api.php yüklendi mi, PHP çalışıyor mu?');
+  if (r.status === 401 && !url.startsWith('/api/login') && !url.startsWith('/api/register')) { logout(true); throw new Error(j.error || 'Oturum kapandı'); }
+  if (!r.ok) throw new Error(j.error || ('Hata ' + r.status));
+  return j;
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function fmtDur(sec) { sec = Math.round(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); if (h) return h + ' sa ' + m + ' dk'; if (m) return m + ' dk'; return sec ? '<1 dk' : '0 dk'; }
+function ago(ts, now) { if (!ts) return 'hiç'; const s = Math.max(0, (now - ts) / 1000); if (s < 60) return 'az önce'; if (s < 3600) return Math.floor(s / 60) + ' dk önce'; if (s < 86400) return Math.floor(s / 3600) + ' saat önce'; return Math.floor(s / 86400) + ' gün önce'; }
+function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function color(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 55% 52%)`; }
+const online = (d, now) => d.lastSeen && now - d.lastSeen < 120000;
+const BASE = location.origin + location.pathname.replace(/\/[^\/]*$/, '');
+const header = () => `<header><div class="logo" onclick="go({name:'list'})"><img src="icon.svg" width="34" height="34" alt=""><div>Aile Kalkanı<small>Veli Paneli</small></div></div><div class="sp"></div><a class="home" href="./">Ana sayfa</a><span class="who">${esc(email)}</span><button class="btn small" onclick="changePw()">Şifre</button><button class="btn small" onclick="logout()">Çıkış</button></header>`;
+
+function logout(silent) { if (!silent) call('POST', '/api/logout').catch(() => {}); token = ''; localStorage.removeItem('ak_token'); render(); }
+function go(v) { view = v; appFilter = ''; render(); }
+
+function render() {
+  clearInterval(timer);
+  if (!token) return renderAuth();
+  if (view.name === 'device') { renderDevice(); timer = setInterval(() => renderDevice(true), 15000); }
+  else { renderList(); timer = setInterval(() => renderList(true), 15000); }
+}
+
+async function renderAuth(mode) {
+  if (!mode) { try { const st = await call('GET', '/api/status'); mode = st.registerOpen ? 'register' : 'login'; window.regOpen = st.registerOpen; window.stErr = ''; } catch (e) { mode = 'login'; window.stErr = e.message; } }
+  $('#app').innerHTML = `<div class="authwrap">
+    <div class="authside">
+      <a href="./" style="display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px"><img src="icon.svg" width="38" height="38" alt="">Aile Kalkanı</a>
+      <div><h2>Çocuğunuzun ekran süresi,<br>sizin elinizde.</h2><p>Uygulama süreleri, engeller, uyku saati ve kilit. Hepsi tek bir panelde.</p>
+        <ul><li>QR ile 1 dakikada telefon bağlama</li><li>Değişiklikler 10 saniyede telefonda</li><li>Günlük ve haftalık kullanım raporları</li></ul></div>
+      <a href="./">← zugzwangyayinevi.com</a>
+    </div>
+    <div class="authmain"><div class="auth">
+      <img src="icon.svg" width="52" height="52" alt="">
+      <h1 style="margin-top:14px">${mode === 'login' ? 'Tekrar hoş geldiniz' : 'Veli hesabı oluşturun'}</h1>
+      <p class="muted" style="margin:0 0 22px">${mode === 'login' ? 'Veli paneline giriş yapın.' : 'İlk kurulum: bu hesapla tüm cihazları yöneteceksiniz. Sonrasında yeni kayıt kapanır.'}</p>
+      <input id="em" type="email" placeholder="E-posta adresiniz" autocomplete="username">
+      <input id="pw" type="password" placeholder="Şifre${mode === 'login' ? '' : ' (en az 6 karakter)'}" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}">
+      <div class="err" id="err"></div>
+      <button class="btn pri" id="go">${mode === 'login' ? 'Giriş yap' : 'Hesabı oluştur'}</button>
+      <p class="small muted" style="text-align:center;margin-top:16px">${mode === 'login' ? (window.regOpen ? 'Hesabınız yok mu? <a href="#" id="sw">Kayıt olun</a>' : '') : 'Hesabınız var mı? <a href="#" id="sw">Giriş yapın</a>'}</p>
+      <p class="small muted" style="text-align:center"><a href="./">← Ana sayfaya dön</a></p>
+    </div></div></div>`;
+  if (window.stErr) $('#err').textContent = window.stErr;
+  if ($('#sw')) $('#sw').onclick = e => { e.preventDefault(); renderAuth(mode === 'login' ? 'register' : 'login'); };
+  const submit = async () => {
+    try {
+      const j = await call('POST', mode === 'login' ? '/api/login' : '/api/register', { email: $('#em').value, password: $('#pw').value });
+      token = j.token; email = j.email; localStorage.setItem('ak_token', token); localStorage.setItem('ak_email', email); view = { name: 'list' }; render();
+    } catch (e) { $('#err').textContent = e.message; }
+  };
+  $('#go').onclick = submit; $('#pw').onkeydown = e => { if (e.key === 'Enter') submit(); };
+}
+
+async function renderList(silent) {
+  let j; try { j = await call('GET', '/api/devices'); } catch (e) { if (!silent) toast(e.message); return; }
+  if (view.name !== 'list') return;
+  const now = j.now;
+  window.devs = {}; j.devices.forEach(d => window.devs[d.id] = d);
+  const cards = j.devices.map(d => {
+    let st;
+    if (!d.paired) st = '<span class="pill warn">Eşleşme bekliyor</span>';
+    else if (online(d, now)) st = '<span class="pill on"><span class="dot"></span>Çevrimiçi</span>';
+    else st = `<span class="pill off"><span class="dot"></span>Son görülme: ${ago(d.lastSeen, now)}</span>`;
+    const lk = d.policy.locked ? '<span class="pill lk">🔒 Kilitli</span>' : '';
+    const g = d.paired && d.lastSeen && !d.guardActive ? '<span class="pill bad">⚠ Koruma kapalı</span>' : '';
+    return `<div class="card dev" onclick="go({name:'device',id:'${d.id}'})">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">📱 ${esc(d.name)}</h2>${lk}</div>
+      <div class="muted small">${esc(d.model || '')}</div>
+      <div class="row" style="margin:10px 0">${st}${g}</div>
+      ${d.paired ? `<div class="muted small">Bugünkü ekran süresi</div><div class="big">${fmtDur(d.lastDate === todayStr() ? d.todayTotalSec : 0)}</div>
+        ${d.policy.dailyLimitMin ? `<div class="small muted">Günlük sınır: ${fmtDur(d.policy.dailyLimitMin * 60)}</div>` : ''}
+        ${d.location ? `<div class="small muted" style="margin-top:6px">📍 Konum: ${ago(d.location.at, now)}</div>` : ''}` : (d.pairCode && d.pairExpires > now ? `<div class="small">Eşleme kodu: <b style="font-size:18px;letter-spacing:2px">${esc(d.pairCode)}</b></div><button class="btn small" style="margin-top:8px" onclick="event.stopPropagation();showCode(window.devs['${d.id}'])">QR kodu göster</button>` : `<div class="small muted">Kodun süresi doldu — cihaza girip “Yeni eşleme kodu” alın.</div>`)}
+    </div>`;
+  }).join('');
+  $('#app').innerHTML = header() + `<main>
+    <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><h1>Cihazlar</h1><div class="muted small">Çocuklarınızın telefonlarını buradan yönetin</div></div><button class="btn pri" onclick="addDevice()">+ Cihaz ekle</button></div>
+    ${j.devices.length ? `<div class="grid">${cards}</div>` : `<div class="card" style="text-align:center;padding:40px"><div style="font-size:42px">📱</div><h2>Henüz cihaz yok</h2><p class="muted">Çocuğunuzun telefonunu eklemek için “Cihaz ekle”ye basın, sonra telefondaki Aile Kalkanı uygulamasına çıkan kodu girin.</p><button class="btn pri" onclick="addDevice()">+ Cihaz ekle</button></div>`}
+    <div class="card small muted">📥 Çocuğun telefonuna kurulacak uygulama: <a href="indir.php">AileKalkani.apk indir</a> · <a href="kurulum.html">Kurulum rehberi</a> — telefonun tarayıcısında <b>${esc(BASE.replace(/^https?:\/\//, ''))}/kurulum.html</b> adresini açarak da indirebilirsiniz.</div>
+  </main><footer>Aile Kalkanı · zugzwangyayinevi.com</footer>`;
+}
+
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="card">${html}</div>`; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); return m; }
+
+function showCode(d) {
+  const url = BASE + '/esle.php?k=' + d.pairCode;
+  let qr = '';
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { }
+  const m = modal(`<h2 style="text-align:center">“${esc(d.name)}” telefonunu bağla</h2>
+    <p class="small" style="text-align:center">Çocuğun telefonunda <b>Aile Kalkanı</b>'nı açın → <b>“QR kodu okut”</b></p>
+    <div class="qr">${qr}</div>
+    <p class="small muted" style="text-align:center;margin:4px 0">veya bu kodu yazın (30 dakika geçerli):</p>
+    <div class="code">${esc(d.pairCode)}</div>
+    <p class="small muted" style="text-align:center">Telefon bağlanınca bu pencere kendiliğinden kapanır.</p>
+    <button class="btn pri" style="width:100%" onclick="this.closest('.modal').remove();render()">Kapat</button>`);
+  // Eşleşme olunca otomatik kapat
+  const iv = setInterval(async () => {
+    if (!document.body.contains(m)) return clearInterval(iv);
+    try { const j = await call('GET', '/api/devices'); const x = j.devices.find(z => z.id === d.id);
+      if (x && x.paired) { clearInterval(iv); m.remove(); toast('“' + d.name + '” bağlandı ✓'); go({ name: 'device', id: d.id }); } } catch (e) { }
+  }, 3000);
+}
+function addDevice() {
+  const m = modal(`<h2>Yeni cihaz ekle</h2><p class="small muted">Bu cihaz için bir isim verin (örn. “Elif'in telefonu”).</p>
+    <input type="text" id="dn" placeholder="Cihaz adı" style="width:100%" maxlength="40"><div class="err" id="e2"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="c">Vazgeç</button><button class="btn pri" id="ok">Kod oluştur</button></div>`);
+  $('#dn', m).focus();
+  $('#c', m).onclick = () => m.remove();
+  $('#ok', m).onclick = async () => {
+    try { const j = await call('POST', '/api/devices', { name: $('#dn', m).value }); m.remove(); showCode(j.device); }
+    catch (e) { $('#e2', m).textContent = e.message; }
+  };
+}
+function changePw() {
+  const m = modal(`<h2>Şifre değiştir</h2><input type="password" id="o" placeholder="Mevcut şifre" style="width:100%;margin-bottom:8px"><input type="password" id="n" placeholder="Yeni şifre" style="width:100%"><div class="err" id="e"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="c">Vazgeç</button><button class="btn pri" id="ok">Kaydet</button></div>`);
+  $('#c', m).onclick = () => m.remove();
+  $('#ok', m).onclick = async () => { try { await call('POST', '/api/password', { old: $('#o', m).value, new: $('#n', m).value }); m.remove(); toast('Şifre değiştirildi'); } catch (e) { $('#e', m).textContent = e.message; } };
+}
+
+let cur = null;
+async function renderDevice(silent) {
+  let j; try { j = await call('GET', '/api/devices/' + view.id); } catch (e) { if (!silent) { toast(e.message); go({ name: 'list' }); } return; }
+  if (view.name !== 'device') return;
+  // Kullanıcı bir alana yazı yazıyorsa sayfayı yeniden çizme
+  if (silent && document.activeElement && ['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+  // Değişiklik yoksa sayfayı yeniden çizme (harita yerinde kalsın)
+  const key = JSON.stringify(Object.assign({}, j.device, { lastSeen: online(j.device, j.now) ? 1 : Math.floor((j.now - j.device.lastSeen) / 60000) }));
+  if (silent && key === window.lastKey) return;
+  window.lastKey = key;
+  const d = cur = j.device, now = j.now, pol = d.policy, today = todayStr();
+  const tu = (d.usage[today] || { total: 0, apps: {} });
+  const label = pkg => (d.apps && d.apps[pkg]) || pkg;
+  let st = !d.paired ? '<span class="pill warn">Eşleşme bekliyor</span>' : online(d, now) ? '<span class="pill on"><span class="dot"></span>Çevrimiçi</span>' : `<span class="pill off"><span class="dot"></span>Son görülme: ${ago(d.lastSeen, now)}</span>`;
+
+  const alerts = [];
+  if (!d.paired) alerts.push(`<div class="alert warn">Bu cihaz henüz eşleşmedi. Eşleme kodu: <b>${esc(d.pairCode || '')}</b> — süresi dolduysa aşağıdan yeni kod alın.</div>`);
+  else if (d.lastSeen && !d.guardActive) alerts.push('<div class="alert bad"><b>⚠ Koruma kapalı!</b> Telefonda gerekli izinlerden biri kapalı ya da uygulama arka planda durdurulmuş, sınırlar uygulanamıyor. Telefonda Aile Kalkanı uygulamasını açıp eksik izinleri tamamlayın. <a href="kurulum.html">Kurulum rehberi</a></div>');
+  else if (d.paired && d.lastSeen && now - d.lastSeen > 15 * 60e3) alerts.push('<div class="alert warn">Telefon bir süredir bağlanmadı (kapalı, internetsiz ya da uygulama durdurulmuş olabilir).</div>');
+  const perms = d.permissions || {};
+  const miss = [['usage', 'Kullanım erişimi'], ['overlay', 'Diğer uygulamaların üzerinde gösterme'], ['battery', 'Pil kısıtlaması']].filter(([k]) => perms[k] === false).map(x => x[1]);
+  if (d.paired && miss.length) alerts.push(`<div class="alert warn">Eksik izin: ${miss.join(', ')}</div>`);
+
+  // Son 7 gün grafiği
+  const days = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); const k = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); days.push([k, x]); }
+  const max = Math.max(3600, ...days.map(([k]) => (d.usage[k] || {}).total || 0));
+  const dn = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  const chart = days.map(([k, x]) => { const v = (d.usage[k] || {}).total || 0; return `<div class="c ${k === today ? 'today' : ''}"><b>${v ? fmtDur(v) : ''}</b><i style="height:${Math.round(v / max * 100)}%"></i><span>${k === today ? 'Bugün' : dn[x.getDay()]}</span></div>`; }).join('');
+
+  // Uygulama listesi
+  const pkgs = new Set([...Object.keys(d.apps || {}), ...Object.keys(tu.apps), ...Object.keys(pol.apps)]);
+  let rows = [...pkgs].map(p => ({ p, l: label(p), u: tu.apps[p] || 0, r: pol.apps[p] || {} }));
+  rows.sort((a, b) => (b.r.blocked ? 1 : 0) - (a.r.blocked ? 1 : 0) || (b.r.limitMin ? 1 : 0) - (a.r.limitMin ? 1 : 0) || b.u - a.u || a.l.localeCompare(b.l, 'tr'));
+  const bonus = pol.bonusDate === today ? pol.bonusMin : 0;
+  const appRows = rows.map(a => {
+    const lim = a.r.limitMin ? (a.r.limitMin + bonus) * 60 : 0;
+    const pct = lim ? Math.min(100, a.u / lim * 100) : 0;
+    const vis = !appFilter || (a.l + ' ' + a.p).toLocaleLowerCase('tr').includes(appFilter.toLocaleLowerCase('tr'));
+    return `<tr class="${a.r.blocked ? 'blocked' : ''} ${vis ? '' : 'hide'}" data-s="${esc((a.l + ' ' + a.p).toLocaleLowerCase('tr'))}">
+      <td><div class="row" style="flex-wrap:nowrap"><span class="av" style="background:${color(a.p)}">${esc(a.l.trim().charAt(0).toUpperCase())}</span><div style="min-width:0"><div style="font-weight:600">${esc(a.l)}</div><div class="small muted hm" style="overflow:hidden;text-overflow:ellipsis">${esc(a.p)}</div></div></div></td>
+      <td>${fmtDur(a.u)}${lim ? `<div class="bar"><i class="${pct >= 100 ? 'over' : ''}" style="width:${pct}%"></i></div>` : ''}</td>
+      <td><input class="lim" type="number" min="0" max="1440" placeholder="—" value="${a.r.limitMin || ''}" onchange="setApp('${esc(a.p)}',{limitMin:this.value})"> <span class="small muted">dk</span></td>
+      <td><label class="switch"><input type="checkbox" ${a.r.blocked ? 'checked' : ''} onchange="setApp('${esc(a.p)}',{blocked:this.checked})"><span></span></label></td></tr>`;
+  }).join('');
+
+  $('#app').innerHTML = header() + `<main>
+    <span class="back" onclick="go({name:'list'})">← Cihazlar</span>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><div><h1>📱 ${esc(d.name)}</h1><div class="muted small">${esc(d.model)} ${d.appVersion ? '· uygulama v' + esc(d.appVersion) : ''}</div></div><div class="row">${st}${pol.locked ? '<span class="pill lk">🔒 Kilitli</span>' : ''}</div></div>
+      <div class="stats">
+        <div class="stat"><span class="small muted">Bugünkü ekran süresi</span><b>${fmtDur(d.lastDate === today ? d.todayTotalSec : 0)}</b></div>
+        <div class="stat"><span class="small muted">Günlük sınır</span><b>${pol.dailyLimitMin ? fmtDur((pol.dailyLimitMin + bonus) * 60) : 'Sınırsız'}</b></div>
+        <div class="stat"><span class="small muted">Şu an açık</span><b style="font-size:15px">${d.currentApp && online(d, now) ? esc(label(d.currentApp)) : '—'}</b></div>
+        <div class="stat"><span class="small muted">Pil</span><b>${d.battery != null ? d.battery + '%' + (d.charging ? ' ⚡' : '') : '—'}</b></div>
+      </div>
+    </div>
+    ${alerts.join('')}
+    ${locCard(d, now)}
+    <div class="two">
+      <div class="card">
+        <h2>Kontrol</h2>
+        <div class="lockbox ${pol.locked ? 'active' : ''}">
+          <label class="switch"><input type="checkbox" ${pol.locked ? 'checked' : ''} onchange="setPol({locked:this.checked})"><span></span></label>
+          <div><b>${pol.locked ? '🔒 Telefon kilitli' : 'Kilit modu kapalı'}</b><div class="small muted">Açıkken telefon araması dışında hiçbir uygulama açılamaz.</div></div>
+        </div>
+        <div class="row"><button class="btn" onclick="cmd('lockScreen')">📴 Ekranı şimdi kapat</button></div>
+        ${perms.admin === false && perms.accessibility === false ? '<p class="small" style="color:#b86e00;margin-bottom:0">⚠ Ekranı uzaktan kapatmak için telefonda “Cihaz yöneticisi” veya “Erişilebilirlik hizmeti” açık olmalı.</p>' : ''}
+        <p class="small muted" style="margin-bottom:0">Değişiklikler telefona ~10 saniyede ulaşır (telefon ekranı kapalıysa en geç 1 dakika).</p>
+      </div>
+      <div class="card">
+        <h2>Süre ve uyku saati</h2>
+        <div class="setting"><div><b>Günlük toplam ekran süresi</b><div class="small muted">0 = sınırsız</div></div><div><input type="number" class="lim" min="0" max="1440" value="${pol.dailyLimitMin || 0}" onchange="setPol({dailyLimitMin:this.value})"> <span class="small muted">dk</span></div></div>
+        <div class="setting"><div><b>Bugüne ek süre</b><div class="small muted">${bonus ? 'Bugün verilen: +' + bonus + ' dk' : 'Sadece bugün için geçerli'}</div></div><div class="row"><button class="btn small" onclick="setPol({addBonusMin:15,today:todayStr()})">+15 dk</button><button class="btn small" onclick="setPol({addBonusMin:30,today:todayStr()})">+30 dk</button>${bonus ? `<button class="btn small" onclick="setPol({addBonusMin:-${bonus},today:todayStr()})">Sıfırla</button>` : ''}</div></div>
+        <div class="setting"><div><b>Uyku saati</b><div class="small muted">Bu saatlerde telefon kilitli olur</div></div><label class="switch g"><input type="checkbox" id="bt" ${pol.bedtime.enabled ? 'checked' : ''} onchange="saveBed()"><span></span></label></div>
+        <div class="row" style="justify-content:flex-end"><input type="time" id="bs" value="${pol.bedtime.start}" onchange="saveBed()"> <span>–</span> <input type="time" id="be" value="${pol.bedtime.end}" onchange="saveBed()"></div>
+      </div>
+    </div>
+    <div class="card"><h2>Son 7 gün</h2><div class="chart">${chart}</div></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Uygulamalar</h2><input type="search" id="q" placeholder="Uygulama ara…" value="${esc(appFilter)}" oninput="filterApps(this.value)"></div>
+      <p class="small muted" style="margin-top:0">Her uygulama için günlük süre sınırı (dakika) koyabilir ya da tamamen engelleyebilirsiniz. Boş = sınırsız.</p>
+      ${rows.length ? `<div style="overflow-x:auto"><table class="apps"><thead><tr><th>Uygulama</th><th>Bugün</th><th>Günlük sınır</th><th>Engelle</th></tr></thead><tbody>${appRows}</tbody></table></div>` : '<p class="muted">Telefon bağlandığında uygulama listesi burada görünecek.</p>'}
+    </div>
+    ${diagCard(d, now)}
+    <div class="card"><h2>Cihaz ayarları</h2>
+      <div class="setting" style="border:0"><div><b>Telefon PIN'i</b> <span class="pin">${esc(d.pin || '—')}</span><div class="small muted">Telefonda ebeveyn ayarlarını açmak, korumayı duraklatmak/kaldırmak için. Çocuğa söylemeyin.</div></div><button class="btn" onclick="changePin()">Değiştir</button></div>
+      <div class="row">
+      <button class="btn" onclick="renameDev()">✏️ Adını değiştir</button>
+      <button class="btn" onclick="newCode()">🔑 Yeni eşleme kodu</button>
+      <button class="btn red" onclick="delDev()">🗑 Cihazı sil</button></div>
+      <p class="small muted">Cihazı silerseniz telefondaki koruma da kalkar. Uygulamayı telefondan kaldırmak için önce telefonda “Ebeveyn ayarları” → PIN → “Korumayı kaldır” deyin.</p></div>
+  </main><footer>Aile Kalkanı · zugzwangyayinevi.com</footer>`;
+  drawMap(d);
+}
+function locCard(d, now) {
+  const loc = d.location, perms = d.permissions || {};
+  const warn = [];
+  if (perms.location === false) warn.push('Telefonda konum izni “Her zaman” olarak verilmemiş.');
+  if (perms.locationOn === false) warn.push('Telefonun Konum özelliği kapalı.');
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">📍 Konum</h2>
+      <div class="row"><button class="btn small" onclick="cmd('locate')">🎯 Konumu şimdi bul</button>
+      ${loc ? `<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${loc.lat},${loc.lon}">Google Haritalar'da aç</a>` : ''}</div></div>
+    <div class="small muted" style="margin:8px 0 12px">${loc ? `Son konum: <b>${ago(loc.at, now)}</b> (${new Date(loc.at).toLocaleString('tr-TR')}) · yaklaşık ±${loc.acc} m${d.track && d.track.length > 1 ? ' · çizgi: son 24 saatte gidilen yol' : ''}` : 'Henüz konum gelmedi. Telefonda Aile Kalkanı → Ebeveyn ayarları → “Konum (Her zaman)” iznini verin.'}</div>
+    ${warn.length ? `<div class="alert warn">${warn.join(' ')}</div>` : ''}
+    ${loc ? '<div id="map" style="height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"></div>' : ''}
+  </div>`;
+}
+function drawMap(d) {
+  const el = document.getElementById('map');
+  if (!el || !window.L || !d.location) return;
+  const st = window.mapState && window.mapState.id === d.id ? window.mapState : null;
+  const map = L.map(el, { scrollWheelZoom: false });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+  const loc = d.location, ll = [loc.lat, loc.lon];
+  if (d.track && d.track.length > 1) L.polyline(d.track.map(p => [p[0], p[1]]), { color: '#3b5bdb', weight: 4, opacity: .55 }).addTo(map);
+  L.circle(ll, { radius: Math.max(loc.acc, 10), color: '#3b5bdb', weight: 1, fillOpacity: .12 }).addTo(map);
+  L.marker(ll).addTo(map).bindPopup('<b>' + esc(d.name) + '</b><br>' + new Date(loc.at).toLocaleString('tr-TR'));
+  if (st) map.setView(st.center, st.zoom); else map.setView(ll, 16);
+  map.on('moveend', () => { window.mapState = { id: d.id, center: map.getCenter(), zoom: map.getZoom() }; });
+}
+function filterApps(v) { appFilter = v; const q = v.toLocaleLowerCase('tr'); document.querySelectorAll('.apps tbody tr').forEach(tr => tr.classList.toggle('hide', !!q && !tr.dataset.s.includes(q))); }
+let diagOpen = false;
+function diagCard(d, now) {
+  const g = d.diag;
+  if (!g) return '<div class="card"><h2>🔧 Teknik durum</h2><p class="muted small" style="margin:0">Telefondaki uygulama v2.3 veya üstüne güncellendiğinde burada telefonun teknik durumu (izinler, engelleme denemeleri, hatalar) görünecek.</p></div>';
+  const ok = (v, a, b) => v ? `<span style="color:#2f9e44">✓ ${a}</span>` : `<span style="color:#e03131">✗ ${b}</span>`;
+  const rows = [
+    ['Telefon', esc(g.device || '') + ' · Android ' + esc(g.android || '') + ' · v' + esc(g.app || '')],
+    ['Koruma hizmeti', ok(g.keeper, 'çalışıyor', 'çalışmıyor')],
+    ['Erişilebilirlik', g.guard ? ok(true, 'bağlı') : (g.guardEnabled ? '<span style="color:#b86e00">açık ama bağlı değil</span>' : ok(false, '', 'kapalı'))],
+    ['Kullanım erişimi', ok(g.usage, 'açık', 'kapalı')],
+    ['Uyarı penceresi', ok(g.window, 'gösterilebilir', 'gösterilemez')],
+    ['Cihaz yöneticisi', ok(g.admin, 'açık', 'kapalı')],
+    ['Öndeki uygulama', g.fg ? esc(g.fg) + ' <span class="muted">(' + esc(g.fgSource || '') + ')</span>' : '<span class="muted">bilinmiyor</span>'],
+    ['Son işlem', g.lastAction ? esc(g.lastAction) : '<span class="muted">—</span>'],
+  ].map(([k, v]) => `<tr><td class="muted" style="white-space:nowrap;padding:5px 12px 5px 0">${k}</td><td style="padding:5px 0">${v}</td></tr>`).join('');
+  return `<div class="card"><details ${diagOpen ? 'open' : ''} ontoggle="diagOpen=this.open"><summary style="cursor:pointer"><h2 style="display:inline">🔧 Teknik durum</h2> <span class="small muted">— sorun olursa buranın ekran görüntüsünü alın</span></summary>
+    <table style="margin-top:12px;font-size:14px">${rows}</table>
+    ${g.log ? `<pre style="background:#f4f6fb;border-radius:10px;padding:12px;font-size:12px;max-height:280px;overflow:auto;white-space:pre-wrap;margin:12px 0 0">${esc(g.log)}</pre>` : ''}
+  </details></div>`;
+}
+async function setPol(b) { try { await call('POST', `/api/devices/${view.id}/policy`, b); toast('Kaydedildi ✓'); renderDevice(); } catch (e) { toast(e.message); } }
+async function setApp(pkg, o) { try { await call('POST', `/api/devices/${view.id}/policy`, { app: Object.assign({ pkg }, o) }); toast('Kaydedildi ✓'); document.activeElement.blur(); renderDevice(); } catch (e) { toast(e.message); } }
+function saveBed() { setPol({ bedtime: { enabled: $('#bt').checked, start: $('#bs').value, end: $('#be').value } }); }
+async function cmd(type) {
+  try { await call('POST', `/api/devices/${view.id}/command`, { type });
+    toast(type === 'locate' ? 'Telefondan konum istendi. GPS ölçümü 10-60 saniye sürebilir, harita kendiliğinden güncellenir.' : 'Komut gönderildi, telefon birkaç saniye içinde uygulayacak');
+  } catch (e) { toast(e.message); } }
+async function renameDev() { const n = prompt('Yeni ad:', cur.name); if (!n) return; await call('POST', `/api/devices/${view.id}/rename`, { name: n }); renderDevice(); }
+async function newCode() { if (cur.paired && !confirm('Yeni kod oluşturulursa telefonun mevcut bağlantısı kopar ve kodu telefona yeniden girmeniz gerekir. Devam edilsin mi?')) return; const j = await call('POST', `/api/devices/${view.id}/newcode`); showCode(j.device); }
+async function changePin() { const p = prompt('Yeni telefon PIN\'i (4-8 rakam):', cur.pin || ''); if (p === null) return; try { await call('POST', `/api/devices/${view.id}/pin`, { pin: p.trim() }); toast('PIN değişti, telefona ~30 sn içinde ulaşır'); renderDevice(); } catch (e) { toast(e.message); } }
+async function delDev() { if (!confirm('Bu cihaz ve tüm geçmişi silinsin mi? Telefondaki sınırlar da kalkacak.')) return; await call('DELETE', `/api/devices/${view.id}`); go({ name: 'list' }); }
+render();
+</script>
+</body>
+</html>

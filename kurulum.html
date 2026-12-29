@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurulum rehberi – Aile Kalkanı · Zugzwang Yayınevi</title>
+<link rel="icon" href="icon.svg">
+<script src="qrcode.js"></script>
+<style>
+:root{--pri:#3b5bdb;--pri-d:#2f49b8;--pri-l:#e8edff;--navy:#0f1b3d;--ink:#18213a;--muted:#5d6782;--line:#e3e8f2;--bg:#f6f8fd;--teal:#0c8f69;--amber:#c47f00;--red:#d02c2c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .w{max-width:900px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.sp{flex:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.pri{background:var(--pri);color:#fff;box-shadow:0 8px 20px rgba(59,91,219,.3)}.btn.pri:hover{background:var(--pri-d)}
+.btn.sm{padding:8px 14px;font-size:14px}.btn.out{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+main{max-width:900px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.15;margin:0 0 10px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 26px}
+.hero{background:linear-gradient(135deg,#3b5bdb,#6741d9);color:#fff;border-radius:24px;padding:30px;display:flex;gap:28px;align-items:center;margin-bottom:34px;box-shadow:0 24px 60px rgba(59,91,219,.3)}
+.hero h2{margin:0 0 6px;font-size:23px}.hero p{margin:0 0 18px;color:#dfe5ff}
+.hero .btn{background:#fff;color:var(--navy)}
+.qr{background:#fff;border-radius:16px;padding:12px;text-align:center;color:var(--muted);font-size:12px;font-weight:600;flex:none}
+.qr svg{width:130px;height:130px;display:block}
+@media(max-width:640px){.hero{flex-direction:column;text-align:center}.qr,.dq{display:none}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px;display:grid;grid-template-columns:46px 1fr;gap:16px}
+.n{width:46px;height:46px;border-radius:13px;background:var(--pri-l);color:var(--pri);display:grid;place-items:center;font-weight:900;font-size:19px}
+.step h3{margin:6px 0 6px;font-size:18.5px}.step p{margin:0 0 8px;color:var(--muted)}.step ol,.step ul{margin:6px 0 0;padding-left:20px}.step li{margin-bottom:5px}
+.tip{border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:10px}
+.tip.w{background:#fff3d9;color:#7a4f00}.tip.i{background:#e8edff;color:#253c99}.tip.g{background:#e3fbf2;color:#09684d}
+b.k{background:#eef1f7;border:1px solid #dfe4ee;border-radius:7px;padding:1px 7px;font-weight:650;color:var(--ink);white-space:nowrap}
+h2.sec{font-size:24px;letter-spacing:-.5px;margin:38px 0 14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:16px}details p,details li{color:var(--muted);font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:20px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="./"><img src="icon.svg" width="34" height="34" alt="">Aile Kalkanı</a><div class="sp"></div><a class="btn sm out" href="panel.html">Veli Girişi</a></div></nav>
+<main>
+  <h1>Kurulum rehberi</h1>
+  <p class="lead">Aile Kalkanı Play Store'da olmadığı için Android kurulumda birkaç uyarı gösterir. Bu normaldir. Aşağıdaki adımları <b>çocuğun telefonunda</b> sırayla izleyin, yaklaşık 3 dakika sürer.</p>
+
+  <div class="hero">
+    <div><h2>Uygulamayı indirin</h2><p>Bu sayfayı çocuğun telefonunda açıp indirin.<span class="dq"> Bilgisayardan bakıyorsanız yandaki QR kodu çocuğun telefonuyla okutun.</span></p>
+      <a class="btn" href="indir.php">⬇ AileKalkani.apk indir</a></div>
+    <div class="qr"><div id="qr"></div>Telefonla okutun</div>
+  </div>
+
+  <div class="step"><div class="n">1</div><div>
+    <h3>İndirme uyarısı</h3>
+    <p>Chrome “Bu dosya türü cihazınıza zarar verebilir” diyebilir.</p>
+    <ul><li><b class="k">Yine de indir</b>'e dokunun.</li><li>İndirme bitince ekranın altında çıkan <b class="k">Aç</b>'a dokunun. Ya da <b>Dosyalar → İndirilenler</b> içinde <b>AileKalkani.apk</b>'yı açın.</li></ul>
+  </div></div>
+
+  <div class="step"><div class="n">2</div><div>
+    <h3>“Bilinmeyen uygulamalar” izni</h3>
+    <p>“Güvenliğiniz için telefonunuzun bu kaynaktan bilinmeyen uygulama yüklemesine izin verilmiyor” yazarsa:</p>
+    <ul><li><b class="k">Ayarlar</b>'a dokunun.</li><li><b class="k">Bu kaynaktan izin ver</b> anahtarını açın.</li><li>Geri tuşuna basın ve <b class="k">Yükle</b>'ye dokunun.</li></ul>
+  </div></div>
+
+  <div class="step"><div class="n">3</div><div>
+    <h3>Play Protect uyarısı</h3>
+    <p>“Play Protect tarafından engellendi” ya da “Güvenli olmayan uygulama engellendi” derse:</p>
+    <ul><li><b class="k">Daha fazla ayrıntı</b> (veya küçük ok ⌄) seçeneğine dokunun.</li><li><b class="k">Yine de yükle</b>'ye dokunun.</li><li>“Uygulamayı taramaya gönder” sorusu gelirse <b class="k">Gönderme</b> diyebilirsiniz.</li></ul>
+    <div class="tip w"><b>“Yine de yükle” seçeneği yoksa ya da “Uygulama yüklenmedi” diyorsa:</b><br>
+      Play Store'u açın → sağ üstte profil resmi → <b>Play Protect</b> → sağ üstte ⚙️ → <b>“Uygulamaları Play Protect ile tara”</b>yı kapatın. Sonra APK'yı tekrar açıp kurun.</div>
+    <div class="tip i">Kurulumdan sonra Play Protect'i tekrar açarsanız ileride “zararlı olabilir” uyarısı çıkabilir. Böyle bir uyarıda <b>“Uygulamayı koru / tut”</b> deyin. Erişilebilirlik ve cihaz yöneticisi izni isteyen her ebeveyn denetimi uygulamasında bu uyarı görülür.</div>
+  </div></div>
+
+  <div class="step"><div class="n">4</div><div>
+    <h3>Telefonu panele bağlayın</h3>
+    <ul><li>Bilgisayarda ya da kendi telefonunuzda <a href="panel.html">Veli Paneli</a>'ne girin → <b class="k">+ Cihaz ekle</b>.</li>
+      <li>Çocuğun telefonunda Aile Kalkanı'nı açın → <b class="k">📷 QR kodu okut</b> → paneldeki QR'ı okutun. Ya da 6 haneli kodu yazın.</li></ul>
+  </div></div>
+
+  <div class="step"><div class="n">5</div><div>
+    <h3>3 izni açın</h3>
+    <p>Uygulama sırayla izinleri ister. Her birine dokunun, açılan ekranda <b>Aile Kalkanı</b>'nı bulup açın, sonra geri dönün.</p>
+    <ol><li><b>Kullanım erişimi</b>: listede Aile Kalkanı → aç</li>
+      <li><b>Diğer uygulamaların üzerinde göster</b>: Aile Kalkanı → aç</li>
+      <li><b>Pil kısıtlamasını kaldır</b>: çıkan soruya <b class="k">İzin ver</b></li></ol>
+    <div class="tip g">Üçü de açılınca uygulamada <b>“✅ Koruma aktif”</b> yazar ve bildirim çubuğunda <b>“Aile Kalkanı aktif”</b> görünür. Bu bildirim uygulamanın arka planda çalışmasını sağlar, kapatmayın.</div>
+    <p style="margin-top:12px"><b>Konum takibi için:</b> “📍 Konum (Her zaman)” satırına dokunun. Önce <b class="k">Uygulamayı kullanırken</b> deyin, sonra açılan ayar ekranında <b class="k">Her zaman izin ver</b>'i seçin. Telefonun Konum özelliği de açık olmalı.</p>
+    <p style="margin-top:12px"><b>İsteğe bağlı:</b> “Cihaz yöneticisi”ni de açarsanız uygulama PIN'siz silinemez. <b>“Erişilebilirlik”i mutlaka açmanızı öneririz:</b> engellemenin en güvenilir yolu budur ve panelden ekranı kapatmayı da sağlar.</p>
+  </div></div>
+
+  <h2 class="sec">Markaya göre ek ayarlar</h2>
+  <p class="lead" style="margin-top:-6px">Bazı telefonlar pil tasarrufu için uygulamaları kapatır. Komutlar telefona geç ulaşıyorsa telefonunuzun markasına göre şunları yapın:</p>
+  <details><summary>Samsung</summary><ul><li>Ayarlar → Uygulamalar → Aile Kalkanı → Pil → <b>Kısıtlamasız</b></li><li>Ayarlar → Pil → Arka plan kullanım sınırları → “Uyku modundaki uygulamalar” listesinde Aile Kalkanı varsa çıkarın. Ayrıca “Kullanılmayan uygulamaları uyku moduna al” seçeneğini kapatın.</li></ul></details>
+  <details><summary>Xiaomi / Redmi / POCO</summary><ul><li>Ayarlar → Uygulamalar → Uygulamaları yönet → Aile Kalkanı → <b>Otomatik başlatma: AÇIK</b></li><li>Aynı ekranda Pil tasarrufu → <b>Kısıtlama yok</b></li><li>Diğer izinler → <b>“Arka planda çalışırken açılır pencereler göster”</b> ve <b>“Kilit ekranında göster”</b>: izin ver</li><li>Son uygulamalar ekranında Aile Kalkanı'nı aşağı kaydırıp <b>kilit 🔒</b> simgesine dokunun</li></ul></details>
+  <details><summary>Oppo / Realme / OnePlus</summary><ul><li>Ayarlar → Uygulamalar → Aile Kalkanı → Pil kullanımı → <b>Arka planda çalışmaya izin ver</b> ve <b>Otomatik başlatma</b>: açık</li></ul></details>
+  <details><summary>Huawei / Honor</summary><ul><li>Ayarlar → Pil → Uygulama başlatma → Aile Kalkanı → <b>Manuel yönet</b> → üç seçeneği de açın</li></ul></details>
+  <details><summary>Vivo</summary><ul><li>Ayarlar → Pil → Arka planda yüksek güç tüketimi → Aile Kalkanı: <b>açık</b></li><li>i Manager → Uygulama yöneticisi → Otomatik başlatma → Aile Kalkanı: <b>açık</b></li></ul></details>
+
+  <h2 class="sec">Sorun giderme</h2>
+  <details><summary>Güncelleme kurarken “Uygulama yüklenmedi” diyor</summary><p>Telefondaki eski sürüm farklı bir paketten kurulmuş olabilir. Eski uygulamayı açın → <b>Ebeveyn ayarları 🔑</b> → PIN → <b>Korumayı kaldır</b>. Sonra uygulamayı silip yeni sürümü kurun ve QR ile yeniden bağlayın. PIN'i panelde cihaz sayfasının altında görebilirsiniz.</p></details>
+  <details><summary>“Siteye ulaşılamadı” diyor</summary><p>Telefonun internetini kontrol edin. Telefonda <a href="api.php?r=/api/status">bu bağlantıyı</a> açın. <code>{"ok":true}</code> görmelisiniz.</p></details>
+  <details><summary>Panelde “Koruma kapalı” yazıyor</summary><p>Çocuğun telefonunda Aile Kalkanı'nı açın. Eksik izin varsa uygulama size gösterir. Bildirim çubuğunda “Aile Kalkanı aktif” yazısı yoksa yukarıdaki marka ayarlarını yapın.</p></details>
+  <details><summary>İzinler gri, açılmıyor / “Kısıtlanmış ayar” diyor</summary><p>Android 13 ve üstü, mağaza dışından kurulan uygulamaların bazı izinlerini kilitler. 1) İzni bir kez açmayı deneyin, uyarıya Tamam deyin. 2) Ayarlar → Uygulamalar → Aile Kalkanı → sağ üst <b>⋮</b> → <b>Kısıtlanmış ayarlara izin ver</b>. 3) Uygulamaya dönüp izni tekrar açın. ⋮ menüsü görünmüyorsa önce 1. adımı yapın.</p></details>
+  <details><summary>Uygulama engellenmiyor / ekran kapanmıyor</summary><p>Panelde cihaz sayfasının altındaki <b>🔧 Teknik durum</b> bölümünü açın. Orada hangi iznin kapalı olduğu ve telefonun engellemeyi hangi yolla denediği yazar. Xiaomi/Redmi/Poco'da ayrıca: Ayarlar → Uygulamalar → Aile Kalkanı → <b>Diğer izinler</b> → “Arka planda çalışırken açılır pencereleri göster” ve “Kilit ekranında göster” açık olmalı. “Ekranı şimdi kapat” için Cihaz yöneticisi veya Erişilebilirlik açık olmalıdır. Telefondaki uygulamada Ebeveyn ayarları → <b>🧪 Engellemeyi test et</b> ile deneyebilirsiniz.</p></details>
+</main>
+<footer>© <span id="y"></span> Zugzwang Yayınevi · <a href="./">Ana sayfa</a> · <a href="panel.html">Veli Girişi</a></footer>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+try { const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0]); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+</script>
+</body>
+</html>
